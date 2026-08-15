@@ -39,6 +39,7 @@ var MulDivCeil = internal.MulDivCeil
 var PowerToEnergyFloor = internal.PowerToEnergyFloor
 var PowerToEnergyCeil = internal.PowerToEnergyCeil
 var EnergyToPowerFloor = internal.EnergyToPowerFloor
+var EnergyToPowerCeil = internal.EnergyToPowerCeil
 var ApplyChargeEfficiency = internal.ApplyChargeEfficiency
 var GridForChargeCeil = internal.GridForChargeCeil
 var GridFromDischargeFloor = internal.GridFromDischargeFloor

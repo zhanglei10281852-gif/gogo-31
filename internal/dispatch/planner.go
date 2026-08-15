@@ -168,7 +168,11 @@ func (p *Planner) selectChargePower(priority fleet.Priority, state fleet.State, 
 	if err != nil {
 		return 0, err
 	}
-	needPower, err := model.EnergyToPowerFloor(gridNeed, p.scenario.IntervalMinutes)
+	// Ceil rather than floor: a floored power can round back down to less than
+	// the needed energy (even zero) over a short interval, which both misses
+	// the departure target and yields a non-executable zero-energy action.
+	// Ceiling selects the smallest power guaranteed to deliver the full need.
+	needPower, err := model.EnergyToPowerCeil(gridNeed, p.scenario.IntervalMinutes)
 	if err != nil {
 		return 0, err
 	}
@@ -192,6 +196,17 @@ func (p *Planner) selectChargePower(priority fleet.Priority, state fleet.State, 
 			break
 		}
 		power--
+	}
+	// Never hand back a power that delivers no energy over the interval: it
+	// would produce a non-executable action. When the interval is too short or
+	// the charger too weak to add even one watt-hour, skip this vehicle and let
+	// a later interval (or the departure check) handle the shortfall.
+	finalGridWh, err := model.PowerToEnergyFloor(power, p.scenario.IntervalMinutes)
+	if err != nil {
+		return 0, err
+	}
+	if finalGridWh == 0 {
+		return 0, nil
 	}
 	return power, nil
 }

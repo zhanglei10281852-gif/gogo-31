@@ -92,6 +92,10 @@ func EnergyToPowerFloor(energyWh, minutes int64) (int64, error) {
 	return MulDivFloor(energyWh, MinutesPerHour, minutes)
 }
 
+func EnergyToPowerCeil(energyWh, minutes int64) (int64, error) {
+	return MulDivCeil(energyWh, MinutesPerHour, minutes)
+}
+
 func ApplyChargeEfficiency(gridWh, efficiencyPPM int64) (int64, error) {
 	return MulDivFloor(gridWh, efficiencyPPM, PartsPerMillion)
 }

@@ -168,7 +168,7 @@ func (p *Planner) selectChargePower(priority fleet.Priority, state fleet.State, 
 	if err != nil {
 		return 0, err
 	}
-	needPower, err := model.EnergyToPowerFloor(gridNeed, p.scenario.IntervalMinutes)
+	needPower, err := model.EnergyToPowerCeil(gridNeed, p.scenario.IntervalMinutes)
 	if err != nil {
 		return 0, err
 	}
